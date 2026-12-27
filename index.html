@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chord &amp; Strum">
+<meta name="theme-color" content="#2a170c">
+<title>Chord &amp; Strum</title>
+<meta name="claude:search" content="Chord & Strum is a guitar practice app. Tap chords to see finger positions and hear them, keep time with a metronome, and tune with the microphone or by ear, and follow beginner lessons. It has bottom tabs and works on phones.">
+<style>
+:root{--bg:#eef0ea;--card:#fff;--ink:#1f2a24;--line:#c3cabd;--hi:#8a5a12;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17201b;--card:#243129;--ink:#e9ede4;--line:#4a594f;--hi:#e0ad54;--on:#17201b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17201b;--card:#243129;--ink:#e9ede4;--line:#4a594f;--hi:#e0ad54;--on:#17201b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:28rem;margin:auto;padding:1.25rem 1.25rem 6rem;text-align:center}
+h1{font:1.6rem Georgia,serif;margin:0 0 1rem}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75rem .25rem;cursor:pointer}
+button[aria-pressed="true"]{background:var(--hi);color:var(--on);border-color:var(--hi)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.grid{display:grid;gap:.5rem;grid-template-columns:repeat(4,1fr)}
+.three{grid-template-columns:repeat(3,1fr)}
+.wide{width:100%;margin-top:.75rem}
+svg{display:block;width:13rem;max-width:100%;margin:0 auto 1rem;fill:var(--ink);stroke:var(--line)}
+svg text{stroke:none;font-size:13px;text-anchor:middle}
+circle{fill:var(--hi);stroke:none}
+#bpm{font:5rem Georgia,serif}
+input{width:100%;accent-color:var(--hi)}
+#dots{display:flex;gap:1rem;justify-content:center;margin:1rem}
+#dots i{width:18px;height:18px;border-radius:50%;background:var(--line)}
+#dots i.lit{background:var(--hi)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.25rem;justify-content:center;background:var(--card);padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:9rem;font-size:.8rem;min-width:0}
+[hidden]{display:none}
+:root:root:root{--bg:#2a170c;--card:#4a2c17;--ink:#fbf0dc;--line:#8a6238;--hi:#f0b752;--on:#2a170c;color-scheme:dark}
+body{background:repeating-linear-gradient(92deg,#0000 0 7px,#00000026 7px 9px,#0000 9px 23px,#ffffff0a 23px 26px),radial-gradient(circle at 50% 20%,#7a451f,#1d0f07 85%) fixed;background-color:var(--bg);min-height:100vh}
+h1{font-size:2rem;color:#ffe2a8;text-shadow:0 2px 3px #000;border-bottom:3px double var(--hi);padding-bottom:.5rem}
+button{background:linear-gradient(#6b4123,#3d2311);box-shadow:inset 0 1px #ffffff30,0 3px 5px #0008}
+button:active{transform:translateY(2px);box-shadow:none}
+button[aria-pressed="true"],#strum,#go,#listen,#find{background:linear-gradient(#ffd98a,#c98a2c);color:#2a170c;font-weight:700}
+#diagram svg{width:15rem;background:linear-gradient(90deg,#24130a,#4b2a16,#24130a);border-radius:14px;border:3px solid #c9a05c;box-shadow:0 8px 18px #000a}
+#diagram path{stroke:#e4e6ea}
+#diagram path:not([stroke-width="5"]){stroke-width:1.8}
+#diagram circle{stroke:#fff;stroke-width:1.5}
+nav{background:linear-gradient(#3a2212,#170c05);border-top:2px solid #c9a05c}
+</style>
+</head>
+<body>
+<main>
+<h1>Chord &amp; Strum</h1>
+<section id="Chords"><div id="diagram"></div><p style="margin:0">Your fretting hand (palm facing you):</p><svg viewBox="0 0 140 130" role="img" aria-label="Left hand: 1 index, 2 middle, 3 ring, 4 little finger" style="width:9rem;stroke:none"><g style="stroke:#e8b48a;stroke-width:17;stroke-linecap:round"><path d="M46 80V35M66 80V18M86 80V28M104 85V48M45 100L18 75"/></g><rect x="37" y="70" width="76" height="55" rx="22" style="fill:#e8b48a"/><g style="font-weight:700"><circle cx="46" cy="35" r="9" style="fill:#c0392b"/><circle cx="66" cy="18" r="9" style="fill:#1f6fb2"/><circle cx="86" cy="28" r="9" style="fill:#2e7d32"/><circle cx="104" cy="48" r="9" style="fill:#7b3fa0"/><g style="fill:#fff"><text x="46" y="40">1</text><text x="66" y="23">2</text><text x="86" y="33">3</text><text x="104" y="53">4</text></g></g></svg><button class="wide" id="strum" style="margin:0 0 .75rem">Strum</button><button class="wide" id="check" style="margin:0 0 .75rem">Check my chord</button><p id="verdict" aria-live="polite" style="font-size:1.2rem"></p><div class="grid" id="chords"></div></section>
+<section id="Metronome" hidden><div id="bpm">90</div><p>beats per minute</p><div id="dots"><i></i><i></i><i></i><i></i></div>
+<input type="range" id="speed" min="40" max="220" value="90" aria-label="Beats per minute"><button class="wide" id="go">Start</button></section>
+<section id="Tuner" hidden><button class="wide" id="listen" style="margin:0 0 .75rem">Listen to my guitar</button><svg viewBox="0 0 320 250" role="img" aria-label="Guitar tuner with needle and lights" style="width:100%;stroke:none;border-radius:22px;background:linear-gradient(#4a4e54,#17191c 45%,#2c2f33);border:3px solid #9aa0a8;box-shadow:0 10px 22px #000b">
+<circle id="low" cx="80" cy="26" r="9" style="fill:#3a3d40;stroke:#000;stroke-width:2"/><text x="80" y="50" style="fill:#cfd3d8;font-size:10px">LOW</text><circle id="ok" cx="160" cy="26" r="9" style="fill:#3a3d40;stroke:#000;stroke-width:2"/><text x="160" y="50" style="fill:#cfd3d8;font-size:10px">IN TUNE</text><circle id="high" cx="240" cy="26" r="9" style="fill:#3a3d40;stroke:#000;stroke-width:2"/><text x="240" y="50" style="fill:#cfd3d8;font-size:10px">HIGH</text>
+<rect x="18" y="60" width="284" height="174" rx="12" style="fill:#c7dba0;stroke:#000;stroke-width:4"/>
+<g style="fill:#1c2a18"><path d="M75.1 90.1L89.3 104.3" style="stroke:#1c2a18;stroke-width:3"/><path d="M82.1 83.8L89.9 92.9" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M89.5 77.9L96.5 87.6" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M97.3 72.7L103.6 82.9" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M105.5 68.1L111.0 78.8" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M114.1 64.1L121.7 82.6" style="stroke:#1c2a18;stroke-width:3"/><path d="M122.9 60.9L126.6 72.3" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M132.0 58.3L134.8 70.0" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M141.2 56.5L143.1 68.3" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M150.6 55.4L151.5 67.3" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M160.0 55.0L160.0 75.0" style="stroke:#1c2a18;stroke-width:3"/><path d="M169.4 55.4L168.5 67.3" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M178.8 56.5L176.9 68.3" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M188.0 58.3L185.2 70.0" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M197.1 60.9L193.4 72.3" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M205.9 64.1L198.3 82.6" style="stroke:#1c2a18;stroke-width:3"/><path d="M214.5 68.1L209.0 78.8" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M222.7 72.7L216.4 82.9" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M230.5 77.9L223.5 87.6" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M237.9 83.8L230.1 92.9" style="stroke:#1c2a18;stroke-width:1.2"/><path d="M244.9 90.1L230.7 104.3" style="stroke:#1c2a18;stroke-width:3"/><text x="96.4" y="111.4" style="font-size:10px">-50</text><text x="125.6" y="91.9" style="font-size:10px">-25</text><text x="160" y="85" style="font-size:10px">0</text><text x="194.4" y="91.9" style="font-size:10px">+25</text><text x="223.6" y="111.4" style="font-size:10px">+50</text><text id="note" x="160" y="222" style="font-size:40px;font-weight:700">-</text><text id="cents" x="255" y="220">cents</text></g>
+<g id="needle" style="transition:transform .15s;transform-origin:160px 175px"><path d="M160 175V60" style="stroke:#b3261e;stroke-width:3"/></g><circle cx="160" cy="175" r="10" style="fill:#222"/></svg><p id="pitch" aria-live="polite" style="font-size:1.3rem;min-height:4rem"></p><p>Or tap a string and match the sound by ear.</p><div class="grid three" id="strings"></div></section>
+<section id="Learn" hidden><svg viewBox="0 0 320 150" role="img" aria-label="Acoustic guitar with body, sound hole, neck and head" style="width:100%;stroke:none;border-radius:16px;background:linear-gradient(135deg,#1d4e5f,#5b2a4a)">
+<defs><radialGradient id="w" cx=".45" cy=".5" r=".62"><stop offset="0" stop-color="#ffd27a"/><stop offset=".65" stop-color="#e08a2e"/><stop offset="1" stop-color="#6e2a0c"/></radialGradient></defs>
+<path d="M20 75C20 30 50 14 78 16C104 18 108 40 126 42C142 43 150 32 164 40C178 50 176 62 176 75C176 88 178 100 164 110C150 118 142 107 126 108C108 110 104 132 78 134C50 136 20 120 20 75Z" style="fill:url(#w);stroke:#fff1d0;stroke-width:2.5"/>
+<circle cx="118" cy="75" r="24" style="fill:#1c0d05;stroke:#2fc4b2;stroke-width:4"/>
+<rect x="132" y="63" width="146" height="24" style="fill:#4a2512"/>
+<path d="M276 61L316 48V102L276 89Z" style="fill:#8a4a20"/>
+<path d="M158 63V87M176 63V87M193 63V87M209 63V87M224 63V87M238 63V87M251 63V87M263 63V87" style="stroke:#d9dde3;stroke-width:1.5"/><circle cx="284" cy="56" r="4.5" style="fill:#e8e8ee"/><circle cx="284" cy="94" r="4.5" style="fill:#e8e8ee"/><circle cx="297" cy="56" r="4.5" style="fill:#e8e8ee"/><circle cx="297" cy="94" r="4.5" style="fill:#e8e8ee"/><circle cx="310" cy="56" r="4.5" style="fill:#e8e8ee"/><circle cx="310" cy="94" r="4.5" style="fill:#e8e8ee"/>
+<rect x="68" y="60" width="9" height="30" rx="3" style="fill:#2b1206"/>
+<path d="M74 66H312M74 70H312M74 73H312M74 77H312M74 80H312M74 84H312" style="stroke:#fff6da;stroke-width:.8"/>
+<g style="fill:#fff;font-weight:700"><text x="55" y="146">body</text><text x="125" y="146">sound hole</text><text x="212" y="112">neck</text><text x="292" y="128">head</text></g></svg><p>Beginner lessons: tap one.</p><div id="lessons"></div><div id="pic" style="margin-top:1rem"></div><p><a id="video" target="_blank" rel="noopener" style="color:var(--hi)" hidden>Watch videos on YouTube</a></p>
+<div id="teacher" hidden><p id="answer" style="text-align:left;white-space:pre-wrap" aria-live="polite"></p>
+<input id="q" aria-label="Ask the teacher" placeholder="Ask your guitar teacher" style="font:inherit;padding:.6rem"><button class="wide" id="ask">Ask</button></div></section>
+<section id="Songs" hidden><input id="song" aria-label="Song name and singer" placeholder="Song name and singer" style="font:inherit;padding:.6rem"><button class="wide" id="find">Find chords</button><p id="result" aria-live="polite" style="text-align:left;white-space:pre-wrap;overflow-wrap:anywhere"></p><div id="sources"></div><p><a id="tabs-link" href="https://www.google.com/search?q=guitar+tab" target="_blank" rel="noopener" style="color:var(--hi)">Search for tabs online</a></p><label for="mytab">My own tabs</label><textarea id="mytab" rows="8" wrap="off" style="width:100%;font:14px monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.5rem"></textarea></section>
+</main>
+<nav id="tabs"></nav>
+<script>
+const $=id=>document.getElementById(id),open=[82.41,110,146.83,196,246.94,329.63];
+let ctx;
+function audio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx}
+function pluck(f,delay=0){const a=audio(),r=a.sampleRate,n=Math.round(r/f),b=a.createBuffer(1,r*2,r),d=b.getChannelData(0);
+for(let i=0;i<d.length;i++)d[i]=i<n?Math.random()*2-1:.498*(d[i-n]+d[i-n+1]);
+const s=a.createBufferSource(),g=a.createGain();s.buffer=b;s.playbackRate.value=f*(n+.5)/r;g.gain.value=.35;s.connect(g).connect(a.destination);s.start(a.currentTime+delay)}
+function click(f){const a=audio(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.07)}
+function add(id,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(b);$(id).append(b);return b}
+function press(id,btn){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
+const chords={C:'x32010',G:'320003',D:'xx0232',A:'x02220',E:'022100',F:'133211',Am:'x02210',Em:'022000',Dm:'xx0231',A7:'x02020',D7:'xx0212',E7:'020100'};
+const fingers={C:'032010',G:'210003',D:'000132',A:'001230',E:'023100',F:'134211',Am:'002310',Em:'023000',Dm:'000231',A7:'002030',D7:'000213',E7:'020100'},colors=['','#c0392b','#1f6fb2','#2e7d32','#7b3fa0'];
+let current;
+function strum(){let n=0;[...chords[current]].forEach((c,i)=>{if(c!=='x')pluck(open[i]*2**(c/12),n++*.04)})}
+function show(name,btn){current=name;press('chords',btn);
+let s='<svg viewBox="0 0 140 160" role="img" aria-label="'+name+' chord, strings low to high: '+chords[name]+'">';
+for(let i=0;i<6;i++)s+=`<path d="M${20+i*20} 30V150"/>`;
+for(let i=0;i<5;i++)s+=`<path d="M20 ${30+i*30}H120" stroke-width="${i?1:5}"/>`;
+[...chords[name]].forEach((c,i)=>{const x=20+i*20;s+=c==='x'||c==='0'?`<text x="${x}" y="20">${c==='0'?'o':'x'}</text>`:`<circle cx="${x}" cy="${15+c*30}" r="10" style="fill:${colors[fingers[name][i]]}"/><text x="${x}" y="${20+c*30}" style="fill:#fff;font-weight:700">${fingers[name][i]}</text>`});
+$('diagram').innerHTML=s+'</svg>'}
+Object.assign(chords,{G7:'320001',C7:'x32310',B7:'x21202',Cmaj7:'x32000',Fmaj7:'xx3210',Am7:'x02010',Dm7:'xx0211',Cadd9:'x32033',Asus2:'x02200',Dsus4:'xx0233',Bm:'x24432',B:'x24442','B♭':'x13331','B♭m':'x13321','F#m':'244222','F#7':'242322','F#m7':'242222',Bm7:'x24232',Bdim:'x2343x'});
+Object.assign(fingers,{G7:'320001',C7:'032410',B7:'021304',Cmaj7:'032000',Fmaj7:'003210',Am7:'002010',Dm7:'000211',Cadd9:'021034',Asus2:'001200',Dsus4:'000134',Bm:'013421',B:'012341','B♭':'012341','B♭m':'013421','F#m':'134111','F#7':'131211','F#m7':'131111',Bm7:'013121',Bdim:'012430'});
+Object.keys(chords).forEach(n=>add('chords',n,b=>{checkOff();show(n,b);strum();scrollTo({top:0,behavior:'smooth'})}));
+show('C',$('chords').firstChild);
+const pro=document.createElement('b');pro.textContent='Advanced chords';pro.style.gridColumn='1/-1';$('chords').insertBefore(pro,[...$('chords').children].find(b=>b.textContent==='Bm'));
+const easy=pro.cloneNode();easy.textContent='Beginner chords';$('chords').prepend(easy);
+$('strum').onclick=()=>{checkOff();strum()};
+['E','A','D','G','B','E'].forEach((n,i)=>add('strings',(6-i)+': '+n,()=>pluck(open[i])));
+let timer,beat=0;const dots=[...$('dots').children];
+function tick(){dots.forEach((d,i)=>d.className=i===beat?'lit':'');click(beat?900:1500);beat=(beat+1)%4}
+function stop(){clearInterval(timer);timer=null;$('go').textContent='Start';dots.forEach(d=>d.className='')}
+function run(){clearInterval(timer);beat=0;tick();timer=setInterval(tick,60000/$('speed').value);$('go').textContent='Stop'}
+$('go').onclick=()=>timer?stop():run();
+$('speed').oninput=()=>{$('bpm').textContent=$('speed').value;if(timer)run()};
+const lessons=['Hold the guitar and pick','Tune your guitar','Your first chords: Em and Am','Change chords smoothly','Your first strum pattern'];
+let sample=null,busy=false,history=[];
+async function teach(q){if(!sample||busy)return;busy=true;const out=$('answer');out.textContent='Thinking...';
+const msg={role:'user',content:history.length?q:'You are a patient guitar teacher for beginners. Use simple English, plain text without markdown, under 120 words. The app has chord diagrams, a metronome and a tap-to-hear tuner; it cannot hear the student. '+q};
+try{const r=await sample([...history,msg],{cache:false,onText:({text})=>out.textContent=text});history.push(msg,{role:'assistant',content:r.text});if(history.length>8)history=[history[0],history[1],...history.slice(-4)]}
+catch(e){out.textContent=e.code==='rate_limited'?'Too many questions. Wait a little, then try again.':'The AI teacher could not answer. Please try again later.'}busy=false}
+let anim;
+function shape(n){const keep=current;show(n,null);const h='<p>'+n+'</p>'+$('diagram').innerHTML;show(keep,[...$('chords').children].find(b=>b.textContent===keep));return h}
+function picture(i){clearInterval(anim);const p=$('pic');
+if(i===0)p.innerHTML='<svg viewBox="0 0 220 110" role="img" aria-label="Parts of a guitar"><circle cx="55" cy="55" r="40"/><circle cx="95" cy="55" r="30"/><path d="M95 50H190V60H95Z M190 43H212V67H190Z"/><circle cx="75" cy="55" r="11" style="fill:var(--bg)"/><text x="50" y="108">body</text><text x="155" y="80">neck</text><text x="200" y="35">head</text></svg><p>Rest the body on your right leg (left leg if you are left-handed). Keep the neck slightly raised.</p>';
+if(i===1)p.innerHTML='<p>Thickest to thinnest:</p><div class="grid three"><b>6: E</b><b>5: A</b><b>4: D</b><b>3: G</b><b>2: B</b><b>1: E</b></div>';
+if(i===2)p.innerHTML=shape('Em')+shape('Am');
+if(i===3){const f=[shape('Em'),shape('Am')];let k=0;const step=()=>p.innerHTML=f[k++%2];step();anim=setInterval(step,2000)}
+if(i===4){const m=['↓','↓','↑','↑','↓','↑'];let k=0;const step=()=>{p.innerHTML='<div style="font-size:2.5rem">'+m.map((a,j)=>'<span style="padding:0 .3rem'+(j===k?';color:var(--hi);border-bottom:4px solid':'')+'">'+a+'</span>').join('')+'</div><p>↓ strum down, ↑ strum up</p>';k=(k+1)%6};step();anim=setInterval(step,600)}
+const v=$('video');v.hidden=false;v.href='https://www.youtube.com/results?search_query='+encodeURIComponent('beginner guitar lesson '+lessons[i])}
+lessons.forEach((l,i)=>{const b=add('lessons',(i+1)+'. '+l,()=>{press('lessons',b);picture(i);teach('Teach me this lesson with one short practice task: '+l)});b.className='wide'});
+$('ask').onclick=()=>{const q=$('q').value.trim();if(q&&!busy){$('q').value='';teach(q)}};
+(async()=>{sample=window.claude?await window.claude.use('sample'):null;$('teacher').hidden=!sample;if(!sample){$('find').hidden=true}})();
+let mic=null,poll;
+function micOff(){clearInterval(poll);if(mic)mic.getTracks().forEach(t=>t.stop());mic=null;$('listen').textContent='Listen to my guitar';$('pitch').textContent='';needle(0,'-')}
+function needle(c,n){const on=n!=='-',good=on&&Math.abs(c)<=5,v=Math.round(c);
+$('needle').style.transform='rotate('+Math.max(-50,Math.min(50,c))*.9+'deg)';$('note').textContent=n;$('cents').textContent=on?(v>0?'+':'')+v+' cents':'cents';
+$('low').style.fill=on&&!good&&c<0?'#ffb224':'#3a3d40';$('ok').style.fill=good?'#3ddc6d':'#3a3d40';$('high').style.fill=on&&c>5?'#ff4d3d':'#3a3d40'}
+function detect(x,r){let rms=0;for(const v of x)rms+=v*v;if(Math.sqrt(rms/x.length)<.01)return 0;
+const max=Math.floor(r/65),d=[1];let sum=0;
+for(let t=1;t<=max;t++){let e=0;for(let i=0;i<2048;i++){const q=x[i]-x[i+t];e+=q*q}sum+=e;d[t]=e*t/sum}
+for(let t=Math.floor(r/450);t<max;t++)if(d[t]<.15){while(t+1<max&&d[t+1]<d[t])t++;const a=d[t-1],b=d[t],c=d[t+1],k=a-2*b+c;return r/(t+(k?(a-c)/(2*k):0))}return 0}
+$('listen').onclick=async()=>{if(mic)return micOff();const out=$('pitch');
+try{const ac=audio();mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+const an=ac.createAnalyser();an.fftSize=4096;ac.createMediaStreamSource(mic).connect(an);const x=new Float32Array(4096);
+$('listen').textContent='Stop listening';out.textContent='Listening. Pluck one string.';
+poll=setInterval(()=>{an.getFloatTimeDomainData(x);const f=detect(x,ac.sampleRate);if(!f)return;
+const c=open.map(o=>1200*Math.log2(f/o));let i=0;c.forEach((v,j)=>{if(Math.abs(v)<Math.abs(c[i]))i=j});
+needle(c[i],'EADGBE'[i]);out.textContent='String '+(6-i)+': '+'EADGBE'[i]+'. '+(Math.abs(c[i])<=5?'In tune ✓':c[i]<0?'Too low: tighten slowly':'Too high: loosen slowly')},150)}
+catch(e){micOff();out.textContent='The microphone is not available here. Try opening the app in a web browser and allow the microphone.'}};
+let finding=false;
+$('song').oninput=()=>$('tabs-link').href='https://www.google.com/search?q='+encodeURIComponent($('song').value+' guitar tab');
+$('mytab').value='e|----------------|\nB|----------------|\nG|----------------|\nD|----------------|\nA|----------------|\nE|----------------|';
+try{const t=localStorage.getItem('mytab');if(t)$('mytab').value=t}catch(e){}
+$('mytab').oninput=()=>{try{localStorage.setItem('mytab',$('mytab').value)}catch(e){}};
+$('find').onclick=async()=>{const q=$('song').value.trim(),out=$('result');if(!q||finding)return;
+if(!sample){out.textContent='Song search is not available in this view.';return}
+finding=true;$('sources').textContent='';out.textContent='Searching...';
+try{const r=await sample('A beginner guitarist wants to play this song: '+JSON.stringify(q)+'. Search the web. Reply in simple plain text, no markdown, under 100 words: song and artist, key, capo, chords for each section, and an easy strumming pattern. Never write any lyrics, not even one line. If you cannot find reliable chords, say so and do not guess.',{webSearch:true,onText:({text})=>out.textContent=text});
+(r.sources||[]).slice(0,3).forEach(x=>{if(!/^https?:/.test(x.url))return;const a=document.createElement('a');a.href=x.url;a.textContent=x.title||x.url;a.target='_blank';a.rel='noopener';a.style.cssText='display:block;color:var(--hi)';$('sources').append(a)})}
+catch(e){out.textContent='Could not find the chords now. Please try again later.'}finding=false};
+let cm=null,cpoll,run_id=0;
+function checkOff(msg=''){run_id++;clearInterval(cpoll);if(cm)cm.getTracks().forEach(t=>t.stop());cm=null;$('check').textContent='Check my chord';$('verdict').textContent=msg}
+const notes=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const pcs=n=>[...new Set([...chords[n]].flatMap((c,i)=>c==='x'?[]:[([40,45,50,55,59,64][i]+ +c)%12]))];
+function judge(v){const len=Math.hypot(...v),top=Math.max(...v),sim=n=>pcs(n).reduce((t,k)=>t+v[k],0)/Math.sqrt(pcs(n).length)/len;
+let best=current;Object.keys(chords).forEach(n=>{if(sim(n)>sim(best))best=n});
+const missing=pcs(current).filter(k=>v[k]<top*.08).map(k=>notes[k]);
+if(missing.length)return 'Not clear yet. I could not hear: '+missing.join(', ')+'. Check your fingers.';
+if(sim(current)>.7&&sim(current)>=sim(best)*.93)return 'Sounds good ✓ That is '+current+'.';
+return 'It sounds more like '+best+' than '+current+'. Check your fingers and try again.'}
+$('check').onclick=async()=>{if(cm)return checkOff();const id=++run_id,out=$('verdict');
+try{const ac=audio(),m=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+if(id!==run_id)return m.getTracks().forEach(t=>t.stop());cm=m;
+const an=ac.createAnalyser();an.fftSize=16384;an.smoothingTimeConstant=0;ac.createMediaStreamSource(m).connect(an);
+const d=new Float32Array(an.frequencyBinCount),v=Array(12).fill(0),w=ac.sampleRate/an.fftSize;let heard=0;
+$('check').textContent='Stop';out.textContent='Listening. Strum '+current+' and let it ring.';
+cpoll=setInterval(()=>{an.getFloatFrequencyData(d);const lo=Math.ceil(75/w),hi=Math.floor(1000/w);let peak=-200;for(let i=lo;i<=hi;i++)peak=Math.max(peak,d[i]);
+if(peak<-55)return;for(let i=lo;i<=hi;i++)if(d[i]>peak-35&&d[i]>d[i-1]&&d[i]>=d[i+1])v[(Math.round(12*Math.log2(i*w/440))+69)%12]+=10**(d[i]/20);
+if(++heard===12)checkOff(judge(v))},150)}
+catch(e){checkOff('The microphone is not available here. Open the app in a web browser and allow the microphone.')}};
+function tab(name,btn){press('tabs',btn);['Chords','Songs','Metronome','Tuner','Learn'].forEach(t=>$(t).hidden=t!==name);if(name!=='Metronome')stop();if(name!=='Tuner')micOff();checkOff()}
+['Chords','Songs','Metronome','Tuner','Learn'].forEach(t=>add('tabs',t,b=>tab(t,b)));
+press('tabs',$('tabs').firstChild);
+</script>
+</body>
+</html>
